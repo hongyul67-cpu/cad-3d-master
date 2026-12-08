@@ -50,7 +50,8 @@
   .choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);
           border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px}
   .choice:hover{border-color:var(--pri)}
-  .choice.correct{border-color:var(--ok);background:#eafaf1}
+  .choice:disabled{color:var(--tx,#2b2f3a);cursor:default}   /* 채점 뒤 disabled 기본 회색 글자로 흐려지던 것 (12-08 검수) */
+  .choice.correct{border-color:var(--ok);background:#eafaf1;color:#1a6b2c;font-weight:700}
   .choice.wrong{border-color:var(--no);background:#fdeeee}
   .choice.picked{border-width:2px}
   .explain{background:#f8fafc;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;
