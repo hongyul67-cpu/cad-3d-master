@@ -643,7 +643,7 @@ var FIGS = (function () {
     } },
 
   lines: { cards: ['레이어 6개 — 통째로 외운다'],
-    cap: '레이어 6개 — 번호마다 색 · 두께 · 선모양이 정해져 있다 (「도면 시트형식 만들기」 표)',
+    cap: '레이어 6개 — 번호마다 색 · 두께 · 선모양이 정해져 있다 (「도면 시트형식 만들기」 표, 6번 절단선은 KS 가는 일점쇄선)',
     draw: function () {
       var rows = (typeof LAYERS !== 'undefined') ? LAYERS : [], s = '';
       rows.forEach(function (l, i) {
@@ -651,7 +651,7 @@ var FIGS = (function () {
         var dash = l.line === '점선' ? '8 5' : (l.line === '일점쇄선' ? '18 5 3 5' : (l.line.indexOf('가상선') === 0 ? '18 4 3 4 3 4' : null));
         var kind = l.line.indexOf('가상선') === 0 ? '이점쇄선' : l.line;
         s += F.num(22, y, l.no, { c: C.ink }) + line(44, y, 184, y, { c: l.hex, w: parseFloat(l.w) * 4, dash: dash });
-        s += t(198, y, l.name.split(',')[0], { b: 1, size: 15, ans: l.no === 5 }) + t(262, y, l.color + ' ' + l.w + ' · ' + kind, { size: 14, c: C.sub, ans: l.no === 5 });
+        s += t(198, y, l.name.split(',')[0], { b: 1, size: 15, ans: l.no === 5 }) + t(262, y, l.color + ' ' + l.w + ' · ' + kind, { size: 14, c: C.sub, ans: l.no >= 5 });
       });
       return F.svg(480, 270, s);
     } },
