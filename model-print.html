@@ -1,0 +1,116 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모델과 출력 도면 대조하기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f3;color:#203941;font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:930px;margin:auto;padding:14px}header,section{background:white;padding:clamp(14px,3vw,26px);border:1px solid #c2cecf;border-radius:10px;margin-bottom:14px}h1,h2,h3,p{margin:0 0 .6em}h1,h2,h3{line-height:1.35}header small{display:block;color:#536c72}a{color:#135564}nav,.controls,.identity{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,nav a,select{font:inherit;background:#f2f7f7;border:1px solid #829c9e;border-radius:6px;color:#16464f;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #bf5115;outline-offset:2px}article,fieldset,figure{margin:.7em 0;padding:12px;border:1px solid #a9babd;border-radius:6px}article{background:#eff5f5}figure{margin:.4em 0;min-width:0}figcaption,legend{font-weight:650}figure svg{width:100%;height:auto;display:block}.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;align-items:center}.upper{grid-column:1}.model{grid-column:2;grid-row:1}.front{grid-column:1;grid-row:2}.right{grid-column:2;grid-row:2}.views figcaption{font-size:.88rem}fieldset{min-width:0}label{display:block;margin:.55em 0}textarea,input{font:inherit;border:1px solid #7d9196;border-radius:4px;padding:6px;width:100%}textarea{display:block;min-height:62px}.identity label{flex:1 1 84px;min-width:0}table{border-collapse:collapse;width:100%;margin:.55em 0}td,th{padding:4px 5px;border:1px solid #a8babd}th{background:#eef4f4}.blank{min-height:2.1em;border-bottom:1px solid #a7b2b2}.sheetnote{font-size:.95rem}.accent{color:#fff;background:#145865}.measure{min-height:1.7em;font-weight:650}.paper-only{display:none}.review b{color:#185762}@media(max-width:480px){main{padding:7px}figure{padding:5px}.views{gap:3px}table{font-size:.83rem}td,th{padding:4px 2px}}
+@page{size:A4 portrait;margin:12mm}@media print{body,main,#worksheet{color:#111;background:white;padding:0;margin:0;border:0;max-width:none;font:10pt/1.35 "맑은 고딕",sans-serif}main>:not(#worksheet),#worksheet button{display:none!important}.paper-only{display:block}#worksheet h2{font-size:17pt}.sheetnote{font-size:9.5pt}#paperViews{width:154mm;margin:0 auto;gap:0 3mm}#paperViews figure{padding:1mm 2mm;margin:.5mm 0}#paperViews svg{height:29mm}#paperViews figcaption{font-size:9pt}.blank{min-height:11mm}#worksheet th,#worksheet td{padding:1.2mm}#worksheet p{margin:.45em 0}}
+@media print{#paperViews{width:176mm}#paperViews svg{height:39mm}.blank{min-height:17mm}}
+</style></head><body><main>
+<header><small>컴퓨터 지원 설계와 3차원 모델링 · 7~8차시 · 학기 13~17주</small><h1>모델과 출력 도면 대조하기</h1><p>오른쪽에 턱이 있는 위치결정 받침 P-27을 인수합니다. 최신 모델과 납품용 도면의 방향, 치수와 개정 번호를 맞춰 보세요.</p><nav><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a><a href="index.html">과목 홈</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article aria-live="polite"><h3 id="slideTitle"></h3><p id="slideBody"></p><b id="slideAsk"></b></article><div class="controls"><button id="prev">이전</button><span id="number"></span><button id="next">다음</button></div></section>
+<section id="worksheet"><h2>받침 P-27 · 모델과 출력 도면 검토표</h2><p>반 ______　번호 ______　이름 __________　짝 __________</p><p class="sheetnote">제3각법 · 그림의 치수 단위는 mm. 최신 모델 R2와 출력 초안 R1을 대조합니다. 그림은 읽기용 모식도이며, 검토용 출력 요구는 A4·1:2입니다.</p><div id="paperViews" class="views"></div>
+<p>원본 R2 실측값　전체 길이 80 / 전체 높이 24 / 구멍 지름 10. 구멍 중심은 왼쪽 끝에서 20, 앞쪽 끝에서 14입니다. 출력 초안 R1에는 앞쪽 거리 14만 표기했고 중심 표시가 빠졌습니다.</p><p class="blank">13주 · 세 투상의 이름과 앞뒤를 결정한 형상은?</p><p class="blank">14주 · 짝이 구멍 위치를 정하는 데 더 필요한 치수와 표시는?</p><p class="blank">15주 · A4, 1:2에서 길이 80의 종이상 길이와 실제 치수 표기, 선 구분은?</p>
+<table><thead><tr><th>16~17주 대조</th><th>길이</th><th>전체 높이</th><th>구멍 지름</th></tr></thead><tbody><tr><th>출력 초안 R1</th><td>80</td><td>20</td><td>8</td></tr><tr><th>모델 R2</th><td></td><td></td><td></td></tr><tr><th>수정 도면 R2</th><td></td><td></td><td></td></tr></tbody></table><p class="blank">바꿔야 할 뷰·치수, 확인한 모델/출력 버전과 최종 판단</p><button id="print">학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>검토용 출력본 인계</h2><p>시작 화면에는 최신 모델 R2와 이전 출력 R1이 함께 보입니다. 투상 방향을 정한 뒤 세 치수를 대조하고 검토용 출력본을 갱신하세요.</p>
+<div id="workViews" class="views"></div><div class="controls"><button id="hide" aria-pressed="false">짝 검토 · 모델 가리기</button><button id="old">출력 R1 보기</button><button id="update">모델 R2로 출력 갱신</button></div><p id="viewStatus" aria-live="polite"></p>
+<form id="answer"><fieldset><legend>13주 · 투상도 이름 붙이기</legend><div class="controls" id="names"></div>
+<label>보는 방향을 뒤집으면 어떻게 달라지나요? 턱이나 구멍으로 설명하세요.<textarea name="direction" required></textarea></label></fieldset>
+<fieldset><legend>14주 · 짝의 도면 검토</legend><p>짝에게 R1 도면만 보이고 구멍 중심을 어디에 놓을지 물어보세요. 혼자라면 “앞에서 14만 주면 위치가 하나로 정해진다”는 의견을 검토하세요.</p><label>빠진 치수와 표시, 짝의 의견을 지지·수정한 이유<textarea name="peer" required></textarea></label></fieldset>
+<fieldset><legend>15주 · 출력 미리보기</legend><p>요구 사항은 A4, 1:2, 외형선과 중심선 구분입니다. 옵션을 바꾸어 종이상 길이, 선과 글자의 구분을 확인하세요.</p><div class="controls"><label>용지 <select id="paper"><option>A3</option><option>A4</option></select></label><label>척도 <select id="ratio"><option>1:1</option><option>1:2</option></select></label><label>선 표현 <select id="line"><option>모두 같은 실선</option><option>외형 실선·중심 일점쇄선</option></select></label></div><output id="preview"></output>
+<p>검토 도면은 선택한 용지와 척도를 가진 SVG 벡터 파일입니다. 출력할 때 실제 크기(100%)로 열어 20 mm 점검선을 자로 확인하세요. 원본 모델은 OpenSCAD에서 열 수 있습니다.</p><div class="controls"><button type="button" id="drawingFile">현재 출력 도면 SVG 내려받기</button><button type="button" id="modelFile">R2 원본 모델 내려받기</button></div><p id="exportStatus" role="status"></p>
+<label>종이상 길이와 실제 치수 숫자가 어떻게 다른지, 출력 가독성 근거를 쓰세요.<textarea name="legible" required></textarea></label></fieldset>
+<fieldset><legend>16~17주 · 모델과 도면 재측정</legend><p>각 항목을 누르면 원본과 출력에서 같은 위치를 측정합니다. R1 세 항목을 읽은 뒤 R2로 갱신하고 다시 재세요.</p>
+<table><thead><tr><th>측정 위치</th><th>모델 R2</th><th>출력 R1</th><th>출력 R2</th></tr></thead><tbody id="readings"></tbody></table>
+<label>R1의 불일치 두 곳과 바뀐 뷰, 수정 후 원본·출력 버전 및 최종 판단<textarea name="decision" required></textarea></label></fieldset>
+<div class="identity"><label>반<input required name="cls" maxlength="30"></label><label>번호<input required name="num" maxlength="15"></label><label>이름<input required name="student" maxlength="30"></label></div><button class="accent" type="submit">답안 파일 내려받기</button><p id="status" role="status"></p></form></section>
+</main><script>
+const $=id=>document.getElementById(id);
+const deck=[
+ ['13주 · 기준 정면을 정한다','정면은 여기서 P-27의 길고 턱진 면을 앞에서 본 모습입니다. 제3각법으로 평면도는 정면도 위, 우측면도는 정면도 오른쪽에 둡니다. 구멍의 원과 턱 꼭대기 위치를 같은 형상끼리 맞추세요.','정면을 뒤에서 보면 턱이 어느 쪽으로 옮겨 보일까요?'],
+ ['14주 · 중심 위치에는 두 방향이 필요하다','예를 들어 사각 판 구멍에 지름 6과 앞쪽 거리 10만 주면, 왼쪽이나 오른쪽으로 얼마든지 옮길 수 있습니다. 두 기준 모서리에서 중심까지의 위치와 지름을 따로 읽으세요.','중심을 알아보는 기호와 중심 위치를 정하는 치수는 어떤 일을 하나요?'],
+ ['15주 · 종이 길이와 치수 숫자를 나누어 읽는다','1:2로 출력하면 실제 길이 60 mm 선분은 종이에서 30 mm입니다. 치수에 적는 값은 실제 60입니다. 외형은 굵은 실선, 중심은 가는 일점쇄선으로 구분하고 글자 겹침도 확대해 확인하세요.','치수에 30을 입력하면 어떤 오해가 생길까요?'],
+ ['16주 · 바뀐 형상을 보여주는 뷰를 찾는다','위로 솟은 턱의 높이가 바뀌면 정면과 측면 윤곽을, 수직 구멍의 지름이 바뀌면 평면의 원과 해당 숨은선을 확인합니다. 좌표가 같은 구멍의 지름만 달라질 수도 있습니다.','높이 변경이 평면도의 원 크기까지 바꾸었을까요?'],
+ ['17주 · 원본과 검토본의 버전을 맞춘다','예를 들어 원본 R3와 출력 R2가 섞였으면 길이·높이·구멍 세 위치를 같은 기준으로 재고 도면을 갱신합니다. 새 도면을 재측정해 수치, 방향, 표제의 버전이 맞아야 인계할 수 있습니다.','값이 그대로인 한 곳도 다시 확인하는 이유는 무엇인가요?']
+];
+let slideNo=0;
+function slide(){const [a,b,c]=deck[slideNo];$('slideTitle').textContent=a;$('slideBody').textContent=b;$('slideAsk').textContent=c;$('number').textContent=(slideNo+1)+' / '+deck.length;$('prev').disabled=slideNo===0;$('next').disabled=slideNo===deck.length-1}
+$('prev').onclick=()=>{slideNo--;slide()};$('next').onclick=()=>{slideNo++;slide()};slide();$('print').onclick=()=>window.print();
+const versions={R1:{h:20,d:8},R2:{h:24,d:10}};
+const features=[['전체 길이',80,80],['턱 포함 전체 높이',20,24],['관통 구멍 지름',8,10]];
+const seen={R1:new Set(),R2:new Set()};
+let rev='R1',hidden=false,prior='',fileId='';
+function line(x,y,x2,y2,extra=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" '+extra+'/>'}
+function label(x,y,str){return '<text x="'+x+'" y="'+y+'" font-size="9" fill="#14343b" stroke="none">'+str+'</text>'}
+function shape(part,r){
+ const h=versions[r].h,d=versions[r].d,s=2,left=18,bottom=91,top=bottom-h*s,hw=d/2*s;
+ const hiddenLine='stroke-dasharray="3 2" stroke-width=".9"',centre='stroke-dasharray="7 2 1 2" stroke-width=".65"';
+ let out='';
+ if(part==='upper'){
+   out='<rect x="18" y="10" width="160" height="80"/>'+line(126,10,126,90)+'<circle cx="58" cy="62" r="'+hw+'"/>';
+   if(r==='R2')out+=line(40,62,76,62,centre)+line(58,45,58,79,centre);
+   out+=label(75,58,'Ø'+d)+label(25,86,'앞쪽')+label(2,103,'앞에서 14'+(r==='R2'?' · 왼쪽에서 20':''));
+ }else if(part==='front'){
+   out='<path d="M18 91H178V'+top+'H126V67H18Z"/>'+line(58-hw,67,58-hw,91,hiddenLine)+line(58+hw,67,58+hw,91,hiddenLine)+label(28,82,'길이 80')+label(129,top-5,'높이 '+h);
+ }else if(part==='right'){
+   out='<rect x="55" y="'+top+'" width="80" height="'+(h*s)+'"/>'+line(55,67,135,67,hiddenLine)+line(83-hw,67,83-hw,91,hiddenLine)+line(83+hw,67,83+hw,91,hiddenLine)+label(60,top-5,'깊이 40')+label(137,76,String(h));
+ }else{
+   const proj=(x,y,z)=>[12+x*1.7+y*.95,98-y*.78-z*1.8];
+   const polygon=(pts,col)=>'<polygon fill="'+col+'" points="'+pts.map(p=>proj(...p).join(',')).join(' ')+'"/>';
+   out=polygon([[0,0,12],[54,0,12],[54,40,12],[0,40,12]],'#d6e5e3')+polygon([[54,0,h],[80,0,h],[80,40,h],[54,40,h]],'#d6e5e3')+
+       polygon([[80,0,0],[80,40,0],[80,40,h],[80,0,h]],'#adc7c5')+polygon([[0,0,0],[80,0,0],[80,0,h],[54,0,h],[54,0,12],[0,0,12]],'#e7eeeb');
+   const rim=Array.from({length:32},(_,i)=>{const a=i*2*Math.PI/32;return [20+d/2*Math.cos(a),14+d/2*Math.sin(a),12]});out+=polygon(rim,'#506965')+label(5,110,'정면 = 긴 턱면')+label(112,109,'R2');
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 114" role="img" aria-label="'+({upper:'위에서 본 원 구멍과 오른쪽 턱',front:'오른쪽이 높은 정면과 구멍 숨은선',right:'높은 면과 숨은선',model:'오른쪽에 턱, 왼쪽 앞에 관통 구멍이 있는 받침의 입체도'}[part])+'"><g fill="none" stroke="#233e41" stroke-width="1.5" stroke-linejoin="round">'+out+'</g></svg>';
+}
+function draw(host,r,hideModel){
+ const names={upper:'도면 가',front:'도면 나',right:'도면 다',model:'모델 P-27 · R2'};
+ host.replaceChildren();
+ for(const part of ['upper','model','front','right']){
+   const fig=document.createElement('figure');fig.className=part;
+   fig.innerHTML='<figcaption>'+names[part]+(part==='model'?'':' · '+r)+'</figcaption>'+(part==='model'&&hideModel?'<p>모델을 가렸습니다.</p>':shape(part,part==='model'?'R2':r));
+   host.append(fig);
+ }
+}
+draw($('paperViews'),'R1',false);
+function render(){draw($('workViews'),rev,hidden);$('viewStatus').textContent='원본 모델 R2 / 현재 출력 '+rev+' · '+(hidden?'모델 가림':'모델 보임');$('hide').textContent=hidden?'모델 다시 보기':'짝 검토 · 모델 가리기';$('hide').setAttribute('aria-pressed',String(hidden));$('old').disabled=rev==='R1';$('update').disabled=rev==='R2'}
+$('hide').onclick=()=>{hidden=!hidden;render()};$('old').onclick=()=>{rev='R1';render()};$('update').onclick=()=>{rev='R2';render()};render();
+for(const key of ['가','나','다']){const l=document.createElement('label');l.textContent='도면 '+key+' ';const s=document.createElement('select');s.required=true;s.name='view'+key;for(const v of ['','정면도','평면도','우측면도'])s.add(new Option(v||'선택',v));l.append(s);$('names').append(l)}
+function preview(){const length=$('ratio').value==='1:2'?40:80,distinct=$('line').selectedIndex===1;
+ $('preview').innerHTML='<br>미리보기 · '+$('paper').value+' / '+$('ratio').value+' / 길이선의 종이상 길이 '+length+' mm · 치수 문자 80'+
+ '<svg aria-label="외형선과 중심선의 출력 견본" role="img" viewBox="0 0 300 39" style="width:100%;max-width:330px;display:block"><text x="0" y="14" font-size="12">외형</text><path d="M42 11 H240" stroke="#172e31" stroke-width="3"/><text x="0" y="34" font-size="12">중심</text><path d="M42 31 H240" stroke="#172e31" '+(distinct?'stroke-width="1" stroke-dasharray="10 3 2 3"':'stroke-width="3"')+'/></svg>'}
+for(const id of ['paper','ratio','line'])$(id).onchange=preview;preview();
+function saveFile(content,type,name){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('drawingFile').onclick=()=>{
+ const a4=$('paper').value==='A4',w=a4?297:420,h=a4?210:297,scale=$('ratio').value==='1:2'?.25:.5;
+ const pages=[['upper',20,30,'평면도'],['front',20,113,'정면도'],['right',145,113,'우측면도']];
+ let drawing='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'"><title>P-27 검토 도면 '+rev+'</title><rect x="8" y="8" width="'+(w-16)+'" height="'+(h-16)+'" stroke="#263f42" stroke-width=".35" fill="white"/><g fill="#162d31" font-family="sans-serif">';
+ drawing+='<text x="15" y="19" font-size="5">P-27 위치결정 받침 · '+rev+' · 제3각법 · '+$('paper').value+' · '+$('ratio').value+' · mm</text>';
+ for(const [part,x,y,name] of pages){
+   let view=shape(part,rev);
+   if($('line').selectedIndex===0)view=view.replaceAll('stroke-dasharray="7 2 1 2" stroke-width=".65"','stroke-width="1.5"');
+   view=view.replace('<svg ','<svg width="198" height="114" ');
+   drawing+='<g transform="translate('+x+' '+y+')"><text y="-2" font-size="3.5">'+name+'</text><g transform="scale('+scale+')">'+view+'</g></g>';
+ }
+ drawing+='<text x="145" y="40" font-size="3.7">인쇄 확인선 · 실제 크기로 출력하면 20 mm</text><path d="M145 42v3m0-1.5h20m0-1.5v3" fill="none" stroke="#14343b" stroke-width=".35"/><text x="145" y="57" font-size="3.7">출력 도면 '+rev+' / 원본 모델 R2</text></g></svg>';
+ saveFile(drawing,'image/svg+xml','P27_출력_'+rev+'_'+$('paper').value+'_'+$('ratio').value.replace(':','대')+'.svg');$('exportStatus').textContent='현재 용지·척도의 출력 도면을 내려받았습니다.';
+};
+$('modelFile').onclick=()=>{
+ const source=['// P-27 · 원본 R2 · 단위 mm · x 길이, y 깊이, z 높이','$fn=72;','length=80; depth=40; base=12; total=24; shoulder=54;','hole_x=20; hole_y=14; hole_d=10;','difference() {','  union() {','    cube([length,depth,base]);','    translate([shoulder,0,base]) cube([length-shoulder,depth,total-base]);','  }','  translate([hole_x,hole_y,-1]) cylinder(h=base+2,d=hole_d);','}'].join('\n');
+ saveFile(source,'text/plain','P27_원본_R2.scad');$('exportStatus').textContent='P-27의 R2 원본 모델을 내려받았습니다.';
+};
+features.forEach(([name,a,b],i)=>{const row=document.createElement('tr');row.innerHTML='<th><button type="button">'+name+' 재기</button></th><td>—</td><td>—</td><td>—</td>';row.querySelector('button').onclick=()=>{seen[rev].add(i);row.cells[1].textContent=b+' mm';row.cells[rev==='R1'?2:3].textContent=(rev==='R1'?a:b)+' mm'};$('readings').append(row)});
+const form=$('answer');form.onsubmit=e=>{
+ e.preventDefault();const val=n=>form.elements[n].value.trim();
+ if(new Set(['가','나','다'].map(k=>val('view'+k))).size<3){$('status').textContent='세 도면에 서로 다른 방향을 붙이세요.';return}
+ if(rev!=='R2'||seen.R1.size!==3||seen.R2.size!==3){$('status').textContent='R1·R2에서 각각 세 곳을 재고 R2를 열어 최종 확인하세요.';return}
+ for(const f of form.querySelectorAll('[required]'))if(!f.value.trim()){f.focus();return}
+ const answer={type:'practice-answer-v1',tool:'modelprint',task:'모델과 출력 도면 대조하기',cls:val('cls'),num:val('num'),name:val('student'),answers:[
+ '13주 투상 · '+['가','나','다'].map(k=>k+' '+val('view'+k)).join(' / ')+' · '+val('direction'),
+ '14주 누락과 짝 검토 · '+val('peer'),'15주 미리보기 · '+[$('paper').value,$('ratio').value,$('line').value].join(' / ')+' · '+val('legible'),
+ '16~17주 측정 · '+features.map(([n,a,b])=>n+' (모델 R2 '+b+', 출력 R1 '+a+' → R2 '+b+' mm)').join(' / '),
+ '인계 판단 · 모델 R2 / 출력 '+rev+' · '+val('decision')]};
+ const sig=JSON.stringify(answer);if(sig!==prior){prior=sig;fileId=crypto.randomUUID()}answer.id=fileId;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=[answer.cls,answer.num,answer.name,'모델도면대조'].join('_').replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script></body></html>
