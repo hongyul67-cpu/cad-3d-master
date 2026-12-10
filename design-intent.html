@@ -1,0 +1,99 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>치수와 구속으로 입체 형상 만들기 · CAD·3D모델링</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model svg{display:block;margin:auto;width:100%;max-width:640px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem;margin:.5rem 0}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@page{size:A4 portrait;margin:10mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.5pt;line-height:1.25;margin:1mm 0;padding:1.2mm 2.5mm}.model svg{width:150mm}.model table{font-size:8pt}.model td,.model th{padding:.3mm 1.2mm}.tables{grid-template-columns:1fr 1fr;gap:2.5mm;margin:1mm 0}.task-row{margin:1.1mm 0}.task-row p{font-size:9.5pt;margin:0;line-height:1.3}.task-row b{font-size:10.5pt}.write{height:5.6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}</style></head>
+<body><main><header><a href="index.html">CAD·3D모델링 마스터 홈</a><p>CAD·3D모델링 · 집중 수업 4~6차시 · 학기 편성 7~12주</p><h1>치수와 구속으로 입체 형상 만들기</h1><p>같은 모양의 베어링 받침판도 치수를 어디에 걸고 피처를 어떤 순서로 쌓았느냐에 따라, 크기를 바꿨을 때 결과가 달라집니다. 학생 A와 B의 모델을 비교하며 「바꿔도 지켜져야 할 것(설계 의도)」을 구속과 치수로 남기는 연습을 합니다.</p><p class="screen">기존 과목 홈 배우기의 「3D 모델링은 어떤 순서로 하나」와 수업 슬라이드 「과제 1 — 돌출 보스/베이스 · 돌출 컷」, 「과제 2 — 필렛 · 오프셋」, 「과제 3 — 직선홈 · 선형/원형 패턴」을 먼저 보고 오세요. 이 수업은 그 피처들을 「바꿔도 무너지지 않게」 쌓는 법을 다룹니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>7주 · 4차시</small><h3>스케치는 구속과 치수로 「완전 정의」한다</h3><p>스케치 선은 아직 움직일 수 있으면 파란색(불완전 정의), 위치와 크기가 모두 정해지면 검은색(완전 정의), 조건이 서로 부딪히면 빨간색이나 노란색(과도 정의)으로 보입니다. 피처를 만들기 전에 모든 선을 검게 만드는 것이 기본입니다.</p><p>정하는 방법은 두 가지입니다. <b>구속</b>은 모양의 관계(수평·수직·일치·대칭·동일·중간점)를, <b>치수</b>는 크기와 거리를 정합니다. 시범: 학습지 B의 사각형은 원점이 판 가운데에 오도록 대각선 중간점을 원점에 일치시키고, 가로 80·세로 50 치수 두 개로 끝납니다.</p><p><b>B의 사각형에 「왼쪽 변에서 원점까지 40」을 하나 더 넣으면 어떤 색으로 바뀔까요?</b></p></article>
+<article class="slide" hidden><small>8주 · 4차시</small><h3>치수는 「바꿔도 지켜질 것」에서 건다</h3><p>설계 의도는 이 부품을 쓰는 쪽의 요구입니다. 받침판은 「축 구멍 φ20은 언제나 판 가운데」, 「설치 구멍 φ8 두 개는 양쪽 가장자리에서 10」이 요구입니다. 학생 A는 모든 치수를 왼쪽 모서리에서 걸었고(10·40·70), 학생 B는 원점·대칭 구속으로 걸었습니다.</p><p>폭을 80에서 100으로 바꾸면 A의 축 구멍은 그대로 왼쪽에서 40에 남아 새 가운데(50)보다 10 mm 왼쪽으로 치우치고, 오른쪽 설치 구멍은 오른쪽 가장자리에서 30이 됩니다. B는 축 구멍이 가운데에, 설치 구멍이 양쪽 10에 그대로 있습니다.</p><p><b>두 모델 모두 지금(폭 80) 화면에서는 똑같아 보입니다. 무엇으로 차이를 알 수 있을까요?</b></p></article>
+<article class="slide" hidden><small>9주 · 5차시</small><h3>피처 순서와 부모·자식 관계</h3><p>피처 트리는 위에서 아래로 쌓입니다. 뒤 피처가 앞 피처의 면이나 모서리를 기준으로 쓰면 앞은 부모, 뒤는 자식이 됩니다. 부모를 고치면 자식이 따라 바뀌고, 기준으로 쓰던 모서리가 없어지면 자식에 오류가 납니다.</p><p>그래서 <b>살 붙이기(보스) → 구멍·홈(컷) → 패턴·대칭 복사 → 필렛·모따기</b> 순서가 기본입니다. 필렛 같은 마무리 피처를 먼저 넣으면 뒤 피처의 기준 모서리가 둥글게 바뀌어 고치기 어려워집니다. 시범: A는 ② 필렛을 먼저, B는 ⑤ 필렛을 마지막에 넣었습니다.</p><p><b>B가 오른쪽 설치 구멍을 따로 그리지 않고 「대칭 복사」로 만든 까닭은 무엇일까요?</b></p></article>
+<article class="slide" hidden><small>10주 · 5차시</small><h3>치수를 바꿔 보고 결과를 기록한다</h3><p>모델이 설계 의도를 지키는지는 치수를 실제로 바꿔 보면 압니다. 변경 시험은 「바꾼 값 · 지켜야 할 요구 · 예상 · 실제 결과」를 한 줄씩 적습니다. 예상이 틀린 줄이 고쳐야 할 곳입니다.</p><p>두께 12 → 16: A의 구멍은 「블라인드 깊이 12」라서 아래 4 mm가 막힌 채 남습니다. B는 「관통」이라 두께와 상관없이 뚫립니다. 설치 구멍 φ8 → φ9: A는 두 스케치를 각각 고쳐야 하고 하나를 빠뜨리기 쉽습니다. B는 한 번 고치면 대칭 복사가 따라옵니다.</p><p><b>A의 구멍 깊이를 16으로 고치면 해결될까요? 다음에 두께를 20으로 바꾸면 어떻게 될까요?</b></p></article>
+<article class="slide" hidden><small>11주 · 6차시</small><h3>과도 정의와 재생성 오류 고치기</h3><p>A가 폭 100에서 오른쪽 구멍을 맞추려고 「오른쪽 가장자리에서 10」 치수를 더 넣으면, 이미 있는 80(또는 100)·70과 부딪혀 과도 정의가 됩니다. 치수를 더 넣기보다 <b>잘못 건 치수를 지우고 알맞은 구속으로 바꿉니다</b>(70 삭제 → 세로 중심선 대칭).</p><p>필렛을 먼저 넣은 모델에서 사각형 스케치를 고치면 필렛이 걸린 모서리 이름이 바뀌어 「모서리를 찾을 수 없음」 오류가 나기도 합니다. 피처를 끌어 순서를 바꾸거나(필렛을 맨 아래로) 그 피처를 지우고 다시 만듭니다.</p><p><b>오류 표시가 뜬 피처만 고치면 될까요, 그 부모부터 봐야 할까요?</b></p></article>
+<article class="slide" hidden><small>12주 · 6차시</small><h3>내 모델 파일과 피처 순서표를 짝과 검토하기</h3><p>실습실에서 받침판을 직접 모델링하고 파일 이름을 「반번호_이름_받침판」으로 저장합니다. 피처 순서표에는 피처 이름·쓰인 스케치·기준(원점·평면·대칭)·끝 조건(관통/블라인드)을 적고, 변경 시험 세 가지를 실제로 해 본 결과를 남깁니다.</p><p>짝의 모델은 트리만 보지 말고 직접 폭을 바꿔 확인합니다. 검토 문장은 「어느 피처의 무엇이 · 어떤 변경에서 · 요구와 어떻게 달라지는지」를 함께 씁니다. 예: 「컷-돌출1 φ20이 왼쪽 모서리 기준 40이라 폭 100에서 가운데보다 10 왼쪽」.</p><p><b>짝이 「모델이 잘 된다」고만 썼다면, 무엇을 더 써 달라고 해야 할까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다. 같은 원리를 학습지의 A·B 모델에 적용합니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="파란 선은 아직 위치나 크기가 정해지지 않은 불완전 정의입니다. 구속이나 치수를 더해 검게 만듭니다."><small>7주 · 스케치 정의</small><p><b>사각형 스케치의 오른쪽 변만 파란색으로 남았다. 무슨 뜻인가?</b></p><button type="button">조건이 서로 부딪혀 과도 정의되었다</button><button type="button">아직 위치나 크기가 정해지지 않았다</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="왼쪽 모서리에서 30 떨어진 구멍은 폭이 60이 되면 가운데(30)에, 폭 80이면 가운데(40)보다 10 왼쪽에 놓입니다. 가운데에 두려면 대칭이나 중간점 구속을 씁니다."><small>8주 · 치수 기준</small><p><b>폭 60인 판의 구멍을 「왼쪽에서 30」으로 걸었다. 폭을 80으로 바꾸면 구멍은?</b></p><button type="button">가운데보다 10 mm 왼쪽</button><button type="button">새 가운데(40)로 따라간다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="필렛은 모서리를 기준으로 하는 마무리 피처라 뒤에 둡니다. 먼저 넣으면 뒤 스케치·피처를 고칠 때 기준 모서리가 바뀌어 오류가 나기 쉽습니다."><small>9주 · 피처 순서</small><p><b>보스-돌출, 필렛, 컷-돌출 세 피처의 기본 순서로 알맞은 것은?</b></p><button type="button">보스-돌출 → 필렛 → 컷-돌출</button><button type="button">보스-돌출 → 컷-돌출 → 필렛</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="블라인드 10은 깊이 10까지만 파므로 두께 14에서는 아래 4 mm가 남습니다. 관통으로 두면 두께가 바뀌어도 뚫립니다."><small>10주 · 변경 시험</small><p><b>두께 10인 판에 「블라인드 10」으로 뚫은 구멍. 두께를 14로 바꾸면?</b></p><button type="button">아래 4 mm가 막힌다</button><button type="button">두께를 따라 14까지 뚫린다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="이미 정해진 위치에 치수를 더하면 과도 정의가 됩니다. 의도와 다른 치수(70)를 지우고 대칭 구속으로 바꾸는 것이 맞습니다."><small>11주 · 과도 정의</small><p><b>A가 「오른쪽 가장자리에서 10」 치수를 더하자 스케치가 빨갛게 됐다. 알맞은 고침은?</b></p><button type="button">빨간 치수를 「종동 치수」로 두고 그대로 쓴다</button><button type="button">왼쪽에서 건 70을 지우고 대칭 구속으로 바꾼다</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="검토 문장은 피처·변경·요구와의 차이가 함께 있어야 짝이 어디를 고칠지 압니다."><small>12주 · 짝 검토</small><p><b>짝의 모델을 검토한 문장으로 더 쓸모 있는 것은?</b></p><button type="button">컷-돌출2가 블라인드 12라 두께 16에서 설치 구멍이 막힘</button><button type="button">모델이 대체로 잘 되었고 깔끔함</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>설계 의도 비교 학습지 · 베어링 받침판</h2><p class="paper">CAD·3D모델링 4~6차시 · 7~12주　반 ______　번호 ______　이름 ____________</p><div class="model"><svg viewBox="0 0 506 222" role="img" aria-labelledby="platetitle platedesc"><title id="platetitle">가상 베어링 받침판을 위에서 본 학생 A와 학생 B의 스케치</title><desc id="platedesc">두 판 모두 가로 80, 세로 50, 네 모서리 R6, 가운데 축 구멍 φ20, 좌우 설치 구멍 φ8이다. 학생 A는 원점이 왼쪽 아래 꼭짓점이고 왼쪽 모서리에서 10, 40, 70, 아래 모서리에서 25로 구멍 위치를 걸었다. 학생 B는 원점이 판 가운데이고 축 구멍 중심을 원점에 일치시켰으며, 왼쪽 설치 구멍만 왼쪽 가장자리에서 10으로 걸고 두 설치 구멍을 세로 중심선에 대칭으로 구속했다.</desc><defs><marker id="ar" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="7" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 3L0 6z" fill="#1d4350"/></marker></defs>
+<g fill="none" stroke="#1d4350" stroke-width="2"><rect x="24" y="36" width="192" height="120" rx="14"/><circle cx="120" cy="96" r="24"/><circle cx="48" cy="96" r="9.6"/><circle cx="192" cy="96" r="9.6"/><rect x="270" y="36" width="192" height="120" rx="14"/><circle cx="366" cy="96" r="24"/><circle cx="294" cy="96" r="9.6"/><circle cx="438" cy="96" r="9.6"/></g>
+<g fill="none" stroke="#1d4350" stroke-width=".8" stroke-dasharray="7 2 1.5 2"><path d="M366 28V162M260 96H472"/></g>
+<g fill="none" stroke="#1d4350" stroke-width=".9"><path d="M24 34V16M216 34V16M270 34V16M462 34V16"/><path d="M25 22H215M271 22H461" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M218 36H234M218 156H234M464 36H490M464 156H490"/><path d="M229 37V155M485 37V155" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M24 158V200M48 106V178M120 120V188M192 106V200M270 158V178M294 106V178"/><path d="M25 174H47M25 184H119M25 196H191M271 174H293" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M8 96H36M8 156H22"/><path d="M12 97V155" marker-start="url(#ar)" marker-end="url(#ar)"/></g>
+<g fill="#1d4350"><circle cx="24" cy="156" r="3"/><circle cx="366" cy="96" r="3"/></g>
+<g fill="#153546" font-size="11"><text x="112" y="18">80</text><text x="358" y="18">80</text><text x="236" y="100">50</text><text x="489" y="112">50</text><text x="30" y="171">10</text><text x="66" y="181">40</text><text x="100" y="193">70</text><text x="276" y="171">10</text><text x="14" y="130">25</text><text x="128" y="68">φ20</text><text x="30" y="80">φ8</text><text x="196" y="80">φ8</text><text x="374" y="68">φ20</text><text x="276" y="80">φ8</text><text x="410" y="80">φ8</text><text x="312" y="174" font-size="9.5">φ8 두 개: 세로 중심선 대칭</text><text x="312" y="186" font-size="9.5">원점 = φ20 중심(일치)</text><text x="62" y="214" font-weight="700">학생 A · 원점 = 왼쪽 아래 꼭짓점</text><text x="312" y="214" font-weight="700">학생 B · 원점 = 판 가운데</text></g></svg>
+<div class="tables"><table><thead><tr><th colspan="2">학생 A 피처 트리</th></tr></thead><tbody><tr><td>①</td><td>보스-돌출1 · 사각형 80×50 · 두께 12</td></tr><tr><td>②</td><td>필렛1 · R6 · 세로 모서리 4개</td></tr><tr><td>③</td><td>컷-돌출1 · φ20 · 블라인드 12</td></tr><tr><td>④</td><td>컷-돌출2 · φ8 왼쪽 · 블라인드 12</td></tr><tr><td>⑤</td><td>컷-돌출3 · φ8 오른쪽 · 블라인드 12</td></tr></tbody></table>
+<table><thead><tr><th colspan="2">학생 B 피처 트리</th></tr></thead><tbody><tr><td>①</td><td>보스-돌출1 · 중심 사각형 80×50 · 두께 12</td></tr><tr><td>②</td><td>컷-돌출1 · φ20 · 관통</td></tr><tr><td>③</td><td>컷-돌출2 · φ8 왼쪽 · 관통</td></tr><tr><td>④</td><td>대칭 복사1 · ③을 우측면 기준으로</td></tr><tr><td>⑤</td><td>필렛1 · R6 · 세로 모서리 4개</td></tr></tbody></table></div>
+<table><thead><tr><th>변경 요청</th><th>지켜야 할 설계 의도</th></tr></thead><tbody><tr><td>변경 1 · 폭 80 → 100</td><td>φ20은 판 가운데, φ8 두 개는 양쪽 가장자리에서 10</td></tr><tr><td>변경 2 · 두께 12 → 16</td><td>모든 구멍이 아래까지 뚫림(볼트·축이 지나감)</td></tr><tr><td>변경 3 · 설치 구멍 φ8 → φ9</td><td>두 설치 구멍이 언제나 같은 지름</td></tr></tbody></table></div>
+<div class="task-row"><b>7주 · 스케치 정의 확인표</b><p>B의 사각형과 세 원을 완전 정의하는 데 쓴 구속과 치수를 모두 적고, A에서 같은 일을 하는 치수와 비교하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>8주 · 폭 변경 예측</b><p>변경 1을 하면 A와 B에서 φ20과 오른쪽 φ8은 각각 어디에 놓이나요? 가장자리나 가운데에서 몇 mm인지 숫자로 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>9주 · 피처 순서 비교</b><p>두 트리에서 필렛의 자리와 오른쪽 φ8을 만든 방법이 다릅니다. 어느 쪽이 고치기 쉬운지 부모·자식 관계로 설명하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>10주 · 변경 시험 기록</b><p>변경 2와 3을 A·B에 각각 적용했을 때 예상 결과를 쓰고, 요구를 지키지 못하는 피처 번호를 표시하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>11주 · A 모델 고침 계획</b><p>A를 지우지 않고 고칠 순서를 쓰세요. 지울 치수, 새로 넣을 구속, 바꿀 끝 조건, 옮길 피처를 차례대로 적습니다.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>12주 · 내 모델 피처 순서표와 짝 검토</b><p>내가 만든 받침판의 파일 이름과 피처 순서를 쓰고, 변경 1~3을 실제로 해 본 결과와 짝의 모델에서 찾은 한 가지를 피처·변경·차이로 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 모델 피처 순서와 변경 시험</h2><a href="#worksheet">받침판 A·B 스케치와 피처 트리 다시 보기</a><form id="answer" data-tool="designintent" data-task="CAD·3D모델링 4~6차시 · 치수와 구속으로 입체 형상 만들기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>7주 · 스케치 정의 확인표<textarea name="part1" placeholder="B의 사각형과 세 원을 완전 정의하는 구속과 치수를 모두 적고, A의 치수와 비교하세요." maxlength="600" required></textarea></label>
+<label>8주 · 폭 변경 예측<textarea name="part2" placeholder="폭을 100으로 바꾸면 A와 B에서 φ20과 오른쪽 φ8이 가장자리나 가운데에서 몇 mm에 놓이는지 숫자로 쓰세요." maxlength="600" required></textarea></label>
+<label>9주 · 피처 순서 비교<textarea name="part3" placeholder="필렛의 자리와 오른쪽 φ8을 만든 방법을 비교하고, 어느 쪽이 고치기 쉬운지 부모·자식 관계로 설명하세요." maxlength="600" required></textarea></label>
+<label>10주 · 변경 시험 기록<textarea name="part4" placeholder="두께 12→16, 설치 구멍 φ8→φ9를 A·B에 적용한 예상 결과와, 요구를 지키지 못하는 피처 번호를 쓰세요." maxlength="600" required></textarea></label>
+<label>11주 · A 모델 고침 계획<textarea name="part5" placeholder="지울 치수, 새로 넣을 구속, 바꿀 끝 조건, 옮길 피처를 고칠 순서대로 적으세요." maxlength="600" required></textarea></label>
+<label>12주 · 내 모델 피처 순서표와 짝 검토<textarea name="part6" placeholder="내 모델 파일 이름(반번호_이름_받침판)과 피처 순서, 변경 1~3을 실제로 해 본 결과, 짝의 모델에서 찾은 한 가지(피처·변경·차이)를 쓰세요." maxlength="800" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요. 솔리드웍스 모델 파일은 실습실 안내에 따라 따로 냅니다.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← CAD·3D모델링 마스터 홈(3D 모델링 순서·피처 배우기, 수업 슬라이드)</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
