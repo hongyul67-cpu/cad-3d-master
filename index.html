@@ -1121,6 +1121,9 @@ function renderLearn(v){
    배우기 카드(LEARN)는 학생이 혼자 폰으로 읽는 것이고, 이쪽은 교실 앞에 띄우는 것이다.
    둘은 별개의 덱이라 배우기를 지우거나 줄이지 않았다.
    그림은 lesson.js 의 LESSFIG[키]() 가 figs.js(배우기와 같은 그림) · FEAT · layTable() 을 불러 쓴다. */
+window.addEventListener('load', function(){
+  if (/^[1-9][0-9]?$/.test(new URLSearchParams(location.search).get('board') || '')) openBoard();
+});
 function openBoard(){
   if(!window.BoardPro || !(window.LESSON||[]).length){
     alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
@@ -1166,6 +1169,12 @@ function openBoard(){
               desc:'슬라이드 없이 판서만. 좌표나 도면을 직접 그려 설명할 때.',
               run:{ kind:'blank' } });
 
+  const cadNo = Number(new URLSearchParams(location.search).get('board'));
+  if (Number.isInteger(cadNo) && cadNo >= 1 && cadNo <= ALL.length) {
+    const original = ALL[cadNo-1];
+    const here = Object.assign({}, original, {u:(original.u || '').replace(/ · [0-9~∼–-]+주$/, '') + ' · 칠판 '+cadNo+'장'});
+    menu.unshift({ icon:'📌',wide:true,title:'이번 주 칠판 · '+cadNo+'장',desc:here.t,run:{kind:'lesson',deck:[here]} });
+  }
   BoardPro.open({
     title:'📽️ CAD·3D모델링 · 수업 슬라이드',
     sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
@@ -1572,5 +1581,5 @@ span.gi-veil{display:inline-block}
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
-</body>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body>
 </html>
